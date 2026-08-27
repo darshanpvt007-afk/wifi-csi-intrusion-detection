@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CSI Intrusion Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>CSI Intrusion Dashboard</h1>
+            <p>Wi-Fi Channel State Information Monitoring</p>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Overview -->
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Baseline</h3>
+                <p id="baselineStatus">Loading...</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Alerts</h3>
+                <p id="totalAlerts">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Latest Severity</h3>
+                <p id="severity">NORMAL</p>
+            </div>
+
+            <div class="card">
+                <h3>System</h3>
+                <p class="online">ONLINE</p>
+            </div>
+
+        </section>
+
+
+        <!-- Current Detection -->
+
+        <section class="detection">
+
+            <h2>Current Detection Status</h2>
+
+            <div id="detectionBox" class="detection-box normal">
+
+                <div class="detection-icon">
+                    ✓
+                </div>
+
+                <div>
+                    <h2 id="detectionTitle">
+                        No Intrusion Detected
+                    </h2>
+
+                    <p id="detectionMessage">
+                        System is monitoring the environment.
+                    </p>
+
+                    <p>
+                        Distance from baseline:
+                        <strong id="distance">0</strong>
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Controls -->
+
+        <section class="controls">
+
+            <div class="panel">
+
+                <h2>CSI Data Analysis</h2>
+
+                <p>
+                    Upload a CSI CSV file for analysis.
+                </p>
+
+                <input
+                    type="file"
+                    id="csvFile"
+                    accept=".csv"
+                >
+
+                <button onclick="uploadCSV()">
+                    Analyze CSI
+                </button>
+
+                <p id="uploadResult"></p>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h2>Baseline</h2>
+
+                <p>
+                    Set a new empty-room baseline manually.
+                </p>
+
+                <button
+                    class="secondary"
+                    onclick="showRecalibrateMessage()">
+                    Recalibrate
+                </button>
+
+                <p id="recalibrateResult"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Alert History -->
+
+        <section class="alerts">
+
+            <h2>Alert History</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Time</th>
+                        <th>Severity</th>
+                        <th>Distance</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+
+                <tbody id="alertTable">
+                    <tr>
+                        <td colspan="5">
+                            Loading alerts...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        CSI Intrusion Detection System • Local Monitoring
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
